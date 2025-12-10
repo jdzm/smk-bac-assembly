@@ -3,5 +3,5 @@ channels:
   - bioconda
   - conda-forge
 dependencies:
-  - nanoplot =1.42.2
+  - nanoplot =1.46.2
   - samtools >=1.17
