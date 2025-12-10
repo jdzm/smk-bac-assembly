@@ -2,7 +2,7 @@ import pandas as pd
 from pathlib import Path
 
 # Configuration
-configfile: "config.yaml"
+configfile: "../config/config.yaml"
 
 # Read the barcode-to-sample mapping from CSV
 samples_df = pd.read_csv(config["samples_csv"])

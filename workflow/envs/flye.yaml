@@ -1,7 +1,8 @@
 name: flye
 channels:
-  - bioconda
   - conda-forge
+  - bioconda
 dependencies:
-  - flye =2.9.6
-  - samtools >=1.17
+  - flye
+  - samtools
+  - libdeflate

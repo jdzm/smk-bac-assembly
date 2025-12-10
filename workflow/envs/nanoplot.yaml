@@ -1,8 +1,9 @@
 name: nanoplot
 channels:
-  - bioconda
   - conda-forge
+  - bioconda
 dependencies:
-  - nanoplot =1.46.2
-  - samtools >=1.17
+  - nanoplot
+  - samtools
+  - libdeflate
   - python >=3.8

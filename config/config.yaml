@@ -1,26 +1,26 @@
 # Configuration file for bacterial assembly workflow
 
 # Path to the CSV file containing BioSample and Barcode mapping
-samples_csv: "test_data/barcode_sample_FM.csv"
+samples_csv: "../config/samples.csv"
 
 # Path to the directory containing the BAM files
-bam_dir: "test_data"
+bam_dir: "../test_data"
 
 # Output directory for results
-outdir: "results"
+outdir: "../results"
+tmpdir: "../tmp"
+final: "../final"
 
 # NanoPlot parameters
 nanoplot:
   threads: 4
   memory_gb: 8
-  # Additional NanoPlot parameters can be added here
 
 # Flye assembly parameters
 flye:
   threads: 8
   memory_gb: 64
   genome_size: "5m"  # Approximate genome size for Aeromonas (~5 Mb)
-  # Additional Flye parameters can be added here
 
 # Assembly QC parameters
 assembly_qc:
