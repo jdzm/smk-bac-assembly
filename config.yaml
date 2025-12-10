@@ -4,7 +4,7 @@
 samples_csv: "../barcode_sample_FM.csv"
 
 # Path to the directory containing the BAM files
-bam_dir: "/media/bioinfoserver/HD10T/raw_data/aeromonas40/pilot-samples-20251203/PB400_FM/demux_bam_PB400_FM"
+bam_dir: "test_data"
 
 # Output directory for results
 outdir: "results"
