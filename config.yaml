@@ -1,0 +1,28 @@
+# Configuration file for bacterial assembly workflow
+
+# Path to the CSV file containing BioSample and Barcode mapping
+samples_csv: "../barcode_sample_FM.csv"
+
+# Path to the directory containing the BAM files
+bam_dir: "/media/bioinfoserver/HD10T/raw_data/aeromonas40/pilot-samples-20251203/PB400_FM/demux_bam_PB400_FM"
+
+# Output directory for results
+outdir: "results"
+
+# NanoPlot parameters
+nanoplot:
+  threads: 4
+  memory_gb: 8
+  # Additional NanoPlot parameters can be added here
+
+# Flye assembly parameters
+flye:
+  threads: 8
+  memory_gb: 64
+  genome_size: "5m"  # Approximate genome size for Aeromonas (~5 Mb)
+  # Additional Flye parameters can be added here
+
+# Assembly QC parameters
+assembly_qc:
+  threads: 4
+  memory_gb: 8
