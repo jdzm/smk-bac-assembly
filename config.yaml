@@ -1,7 +1,7 @@
 # Configuration file for bacterial assembly workflow
 
 # Path to the CSV file containing BioSample and Barcode mapping
-samples_csv: "../barcode_sample_FM.csv"
+samples_csv: "test_data/barcode_sample_FM.csv"
 
 # Path to the directory containing the BAM files
 bam_dir: "test_data"
