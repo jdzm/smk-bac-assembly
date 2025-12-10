@@ -5,3 +5,4 @@ channels:
 dependencies:
   - nanoplot =1.46.2
   - samtools >=1.17
+  - python >=3.8
