@@ -7,10 +7,12 @@ configfile: "config.yaml"
 # Read the barcode-to-sample mapping from CSV
 samples_df = pd.read_csv(config["samples_csv"])
 SAMPLES = samples_df["BioSample"].tolist()
-BARCODES = samples_df["Barcode"].tolist()
+
+# Extract the first barcode from the range (e.g., "bc2170--bc2170" -> "bc2170")
+samples_df["BarcodeSimple"] = samples_df["Barcode"].str.split("--").str[0]
 
 # Create a mapping from sample to barcode
-SAMPLE_TO_BARCODE = dict(zip(samples_df["BioSample"], samples_df["Barcode"]))
+SAMPLE_TO_BARCODE = dict(zip(samples_df["BioSample"], samples_df["BarcodeSimple"]))
 
 print(f"Found {len(SAMPLES)} samples in {config['samples_csv']}")
 print(f"Samples: {SAMPLES}")
