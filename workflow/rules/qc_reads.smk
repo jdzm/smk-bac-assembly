@@ -13,6 +13,8 @@ rule index_bam:
         1
     resources:
         mem_mb = 2048,
+    benchmark:
+        "{outdir}/benchmarks/index_bam_{sample}.tsv"
     log:
         "{outdir}/logs/index_bam_{sample}.log"
     conda:
@@ -41,6 +43,8 @@ rule nanoplot_reads_qc:
         config["nanoplot"]["threads"]
     resources:
         mem_mb = lambda wildcards, attempt: config["nanoplot"]["memory_gb"] * 1024 * attempt,
+    benchmark:
+        "{outdir}/benchmarks/nanoplot_reads_qc_{sample}.tsv"
     log:
         "{outdir}/logs/01_nanoplot_{sample}.log"
     conda:

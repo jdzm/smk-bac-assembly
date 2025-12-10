@@ -15,6 +15,8 @@ rule assembly_qc:
         config["assembly_qc"]["threads"]
     resources:
         mem_mb = lambda wildcards, attempt: config["assembly_qc"]["memory_gb"] * 1024 * attempt,
+    benchmark:
+        "{outdir}/benchmarks/assembly_qc_{sample}.tsv"
     log:
         "{outdir}/logs/03_assembly_qc_{sample}.log"
     conda:
@@ -34,6 +36,8 @@ rule assembly_qc_summary:
                       sample=SAMPLES, outdir="{outdir}"),
     output:
         summary = "{outdir}/qc/assemblies/assembly_qc_summary.txt",
+    benchmark:
+        "{outdir}/benchmarks/assembly_qc_summary.tsv"
     log:
         "{outdir}/logs/03_assembly_qc_summary.log"
     shell:

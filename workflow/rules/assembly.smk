@@ -15,6 +15,8 @@ rule prepare_fastq:
         4
     resources:
         mem_mb = 8192,
+    benchmark:
+        "{outdir}/benchmarks/prepare_fastq_{sample}.tsv"
     log:
         "{outdir}/logs/02_prepare_fastq_{sample}.log"
     conda:
@@ -44,6 +46,8 @@ rule flye_assembly:
         config["flye"]["threads"]
     resources:
         mem_mb = lambda wildcards, attempt: config["flye"]["memory_gb"] * 1024 * attempt,
+    benchmark:
+        "{outdir}/benchmarks/flye_assembly_{sample}.tsv"
     log:
         "{outdir}/logs/02_flye_{sample}.log"
     conda:
