@@ -27,7 +27,7 @@ rule all:
         expand("{outdir}/assemblies/flye/{sample}/assembly.fasta", 
                sample=SAMPLES, outdir=config["outdir"]),
         # Assembly QC reports
-        expand("{outdir}/qc/assembly/{sample}_assembly_stats.txt", 
+        expand("{outdir}/qc/assemblies/{sample}_assembly_stats.txt", 
                sample=SAMPLES, outdir=config["outdir"]),
 
 # Include rule files
