@@ -29,6 +29,8 @@ rule all:
         # Assembly QC reports
         expand("{outdir}/qc/assemblies/{sample}_assembly_stats.txt", 
                sample=SAMPLES, outdir=config["outdir"]),
+        # Assembly QC summary
+        "{outdir}/qc/assemblies/assembly_qc_summary.txt".format(outdir=config["outdir"]),
 
 # Include rule files
 include: "rules/qc_reads.smk"

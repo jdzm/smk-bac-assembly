@@ -23,3 +23,30 @@ rule assembly_qc:
         """
         seqkit stats --all --tabular {input.assembly} > {output.stats} 2>{log}
         """
+
+rule assembly_qc_summary:
+    """
+    Create a summary report of assembly QC metrics across all samples.
+    Combines individual seqkit stats files into a single summary table.
+    """
+    input:
+        stats = expand("{outdir}/qc/assemblies/{sample}_assembly_stats.txt", 
+                      sample=SAMPLES, outdir="{outdir}"),
+    output:
+        summary = "{outdir}/qc/assemblies/assembly_qc_summary.txt",
+    log:
+        "{outdir}/logs/03_assembly_qc_summary.log"
+    shell:
+        """
+        # Create header from first file
+        head -1 {input.stats[0]} > {output.summary}
+        
+        # Add sample name column and combine all stats, skipping headers
+        for file in {input.stats}; do
+            sample=$(basename "$file" _assembly_stats.txt)
+            tail -1 "$file" | awk -v sample="$sample" '{{print sample "\t" $0}}' >> {output.summary}
+        done
+        
+        # Insert BioSample column header at the beginning
+        sed -i '1s/^/BioSample\t/' {output.summary}
+        """
