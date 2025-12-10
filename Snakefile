@@ -21,10 +21,10 @@ print(f"Samples: {SAMPLES}")
 rule all:
     input:
         # QC reports for raw reads
-        expand("{outdir}/qc/reads/{sample}_reads_qc_report.html", 
+        expand("{outdir}/qc/sequencing/nanoplot_report/{sample}_reads_qc_report.html", 
                sample=SAMPLES, outdir=config["outdir"]),
         # Assembled genomes
-        expand("{outdir}/assembly/{sample}/assembly.fasta", 
+        expand("{outdir}/assemblies/flye/{sample}/assembly.fasta", 
                sample=SAMPLES, outdir=config["outdir"]),
         # Assembly QC reports
         expand("{outdir}/qc/assembly/{sample}_assembly_stats.txt", 
