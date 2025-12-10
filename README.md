@@ -9,5 +9,5 @@ Maybe more use-cases will be added in the future but for now we do:
 
 To run the workflow just make sure you have mamba and conda installed, with snakemake >= v9.14.3. Then cd in to the root of this folder and go go for this command: 
 ```
-snakemake --cores 26 --use-conda --conda-frontend mamba --retries 1
+snakemake --cores 26 --use-conda --retries 1
 ``` 
