@@ -1,17 +1,15 @@
 # smk-bac-assembly
 ## Snakemake Bacterial Assembly Workflow
 
-A comprehensive Snakemake workflow for long-read bacterial genome assembly and quality control using PacBio HiFi reads.
+A Snakemake workflow for Bacterial Genome assembly and QC using PacBio HiFi reads from University of Bern [NGS Platform](https://www.ngs.unibe.ch/).
 
 ## Overview
-
 This workflow automates the complete pipeline for bacterial genome assembly:
 1. **QC on raw reads** - NanoPlot generates comprehensive reports on sequencing data
 2. **Assembly** - Flye assembler produces high-quality long-read assemblies
 3. **Assembly QC** - Seqkit generates assembly statistics and summary reports
 
 ## Features
-
 - Modular design with separate rule files for each step
 - Conda environment management for reproducibility
 - Comprehensive logging and output organization
@@ -19,13 +17,11 @@ This workflow automates the complete pipeline for bacterial genome assembly:
 - Support for batch processing multiple samples
 
 ## Requirements
-
 - Snakemake 7.0+
 - Conda or Mamba
 - PacBio HiFi BAM files with corresponding barcode information
 
 ## Installation
-
 1. Clone this repository:
 ```bash
 git clone https://github.com/yourusername/smk-bac-assembly.git
@@ -38,10 +34,8 @@ conda install -c bioconda snakemake
 ```
 
 ## Configuration
-
 ### Sample Setup
-
-1. Prepare a CSV file with your samples and barcodes (stored in `config/samples.csv`):
+1. Prepare a CSV file with your samples and barcodes (and store it as `config/samples.csv`):
 ```
 BioSample,Barcode
 sample_1,bc2170--bc2170
@@ -49,7 +43,6 @@ sample_2,bc2171--bc2171
 ```
 
 ### Config File
-
 Edit `config/config.yaml` to set:
 - `bam_dir`: Path to your BAM files
 - `outdir`: Output directory for results
@@ -57,7 +50,6 @@ Edit `config/config.yaml` to set:
 - Thread and memory allocations for each tool
 
 ## Usage
-
 ### Dry Run
 Test the workflow without executing:
 ```bash
@@ -80,7 +72,6 @@ snakemake --dag | dot -Tsvg > ../images/rulegraph.svg
 ```
 
 ## Workflow Steps
-
 ### 1. Index BAM Files (`index_bam`)
 - Creates samtools index (.bai) files required by NanoPlot
 - Index files are marked as temporary and automatically cleaned up
@@ -107,14 +98,13 @@ snakemake --dag | dot -Tsvg > ../images/rulegraph.svg
 - Facilitates comparison across all samples
 
 ## Output Structure
-
 ```
 results/
 ├── qc/
 │   ├── sequencing/
-│   │   ├── nanoplot_report/       # NanoPlot HTML reports
-│   │   ├── nanoplot_stats/        # Read statistics
-│   │   └── nanoplot_scatter/      # Quality plots
+│   │   ├── nanoplot_report/
+│   │   ├── nanoplot_stats/
+│   │   └── nanoplot_scatter/
 │   └── assemblies/
 │       ├── {sample}_assembly_stats.txt
 │       └── assembly_qc_summary.txt
@@ -124,31 +114,26 @@ results/
 │           ├── assembly.fasta
 │           ├── assembly_graph.gfa
 │           └── assembly_info.txt
-└── logs/                           # Execution logs
+├── benchmarks/
+└── logs/
 ```
 
 ## Testing
-
-Run unit tests:
-```bash
-cd workflow
-snakemake --profile ../.tests/unit
-```
+Test dataset in `test_data/`:
+- PacBio HiFi 100 reads unaligned BAM files
+- 2 Samples 77SG_Aer_FM and 137DG-Aer_FM
 
 ## Documentation
-
 - [Contributing Guidelines](CONTRIBUTING.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 
 ## Tools Used
-
 - **NanoPlot** - Long-read QC and visualization
 - **Flye** - Long-read de novo assembly
 - **Seqkit** - Sequence toolkit for statistics
 - **Samtools** - BAM file manipulation
 
 ## Citation
-
 If you use this workflow, please cite the respective tools:
 
 - Flye: Kolmogorov M, et al. Assembly of long, error-prone reads using repeat graphs. Nat Biotechnol. 2019.
@@ -156,16 +141,10 @@ If you use this workflow, please cite the respective tools:
 - Seqkit: Shen W, et al. SeqKit: a cross-platform and ultrafast toolkit for FASTA/Q file manipulation. PLoS ONE. 2016.
 
 ## License
-
 This project is licensed under the MIT License - see [LICENSE.md](LICENSE.md) for details.
 
 ## Support
-
 For issues, questions, or contributions, please use the GitHub Issues page or submit a pull request.
 
 ## Acknowledgments
-
-This workflow follows the WorkflowHub best practices for reproducible bioinformatics workflows. 
-```
-snakemake --cores 26 --use-conda --retries 1
-``` 
+This workflow follows the [WorkflowHub best practices](https://about.workflowhub.eu/) for reproducible bioinformatics workflows. 
