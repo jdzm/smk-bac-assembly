@@ -45,12 +45,14 @@ rule busco:
     """
     input:
         assembly = "{outdir}/assemblies/flye/{sample}/assembly.fasta",
+        refseq_db = "{outdir}/completeness/busco/busco_downloads/lineages/{lineage}/refseq_db.faa.gz",
     output:
         summary = "{outdir}/completeness/busco/{sample}/short_summary.specific.{lineage}.{sample}.txt",
     params:
         lineage = config["busco"]["lineage"],
         docker_image = config["busco"]["docker_image"],
-        busco_workspace = "{outdir}/completeness/busco/"
+        busco_workspace = "{outdir}/completeness/busco/",
+        busco_downloads = "{outdir}/completeness/busco/busco_downloads",
     threads:
         config["busco"]["threads"]
     benchmark:
@@ -59,22 +61,24 @@ rule busco:
         "{outdir}/logs/04_busco_{lineage}_{sample}.log"
     shell:
         """
-        OUTDIR=$(realpath {wildcards.outdir})
+        ROOT_OUT=$(realpath {wildcards.outdir})
         INPUT=$(realpath {input.assembly})
-        OUTPREF=$OUTDIR/completeness/busco/{wildcards.sample}
         LOG=$(realpath {log})
         WORKDIR=$(realpath {params.busco_workspace})
+        OUTDIR=$ROOT_OUT/completeness/busco/{wildcards.sample}
+        BUSCO_DOWNLOADS=$(realpath {params.busco_downloads})
 
         docker run --rm \
           -u $(id -u) \
-          -v $OUTDIR:$OUTDIR \
+          -v $ROOT_OUT:$ROOT_OUT \
+          -v $BUSCO_DOWNLOADS:$BUSCO_DOWNLOADS \
           -v $WORKDIR:/busco_wd \
           {params.docker_image} \
           busco \
             -c {threads} \
-            -i $INPUT \
-            -l {params.lineage} \
+            -i $INPUT -l {params.lineage} \
+            --offline --download_path $BUSCO_DOWNLOADS \
             -m genome -f --tar \
-            --out $OUTPREF \
+            --out $OUTDIR \
           > /dev/null 2> $LOG
         """
