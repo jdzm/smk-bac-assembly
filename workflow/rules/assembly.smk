@@ -23,8 +23,8 @@ rule prepare_fastq:
         "../envs/flye.yaml"
     shell:
         """
-        samtools fastq -@ {params.threads} {input.bam} | \
-            gzip -c > {output.fastq_gz} 2>{log}
+        samtools fastq -@ {params.threads} {input.bam} 2>{log} | \
+            gzip -c > {output.fastq_gz} 2>>{log}
         """
 
 rule flye_assembly:

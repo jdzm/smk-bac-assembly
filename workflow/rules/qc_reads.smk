@@ -9,8 +9,7 @@ rule index_bam:
         bam = lambda wildcards: f"{config['bam_dir']}/m84151_251129_025910_s3.hifi_reads.{SAMPLE_TO_BARCODE[wildcards.sample]}.bam",
     output:
         bai = temp("{outdir}/bam_indices/{sample}.bam.bai"),
-    threads:
-        1
+    threads: 1
     resources:
         mem_mb = 2048,
     benchmark:
