@@ -94,7 +94,7 @@ rule longreadsum_qc:
         longreadsum bam \
             -i {input.ubam} \
             -o {params.outdir} \
-            --log {log} 
+            --log {log} > {log} 2>&1
         
         mv {params.outdir}/bam_summary.txt {output.summary} 2>> {log}
         mv {params.outdir}/QC_bam.html {output.html} 2>> {log}
