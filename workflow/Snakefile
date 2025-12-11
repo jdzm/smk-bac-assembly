@@ -6,13 +6,19 @@ configfile: "../config/config.yaml"
 
 # Read the barcode-to-sample mapping from CSV
 samples_df = pd.read_csv(config["samples_csv"])
-SAMPLES = samples_df["BioSample"].tolist()
+
+# Sanitize sample names: replace hyphens with underscores for downstream compatibility
+samples_df["BioSample_Clean"] = samples_df["BioSample"].str.replace("-", "_", regex=False)
 
 # Extract the first barcode from the range (e.g., "bc2170--bc2170" -> "bc2170")
 samples_df["BarcodeSimple"] = samples_df["Barcode"].str.split("--").str[0]
 
-# Create a mapping from sample to barcode
-SAMPLE_TO_BARCODE = dict(zip(samples_df["BioSample"], samples_df["BarcodeSimple"]))
+# Use sanitized sample names for workflow
+SAMPLES = samples_df["BioSample_Clean"].tolist()
+
+# Create mappings: from original sample name to barcode
+# This allows rules to use the original sample name to find BAM files
+SAMPLE_TO_BARCODE = dict(zip(samples_df["BioSample_Clean"], samples_df["BarcodeSimple"]))
 
 print(f"Found {len(SAMPLES)} samples in {config['samples_csv']}")
 print(f"Samples: {SAMPLES}")
@@ -20,8 +26,11 @@ print(f"Samples: {SAMPLES}")
 # Define all target outputs
 rule all:
     input:
-        # QC reports for raw reads
+        # QC reports for raw reads - NanoPlot
         expand("{outdir}/qc/sequencing/nanoplot_report/{sample}_reads_qc_report.html", 
+               sample=SAMPLES, outdir=config["outdir"]),
+        # QC reports for raw reads - longreadsum
+        expand("{outdir}/qc/sequencing/longreadsum/{sample}_longReadSum_QC.txt", 
                sample=SAMPLES, outdir=config["outdir"]),
         # Assembled genomes
         expand("{outdir}/assemblies/flye/{sample}/assembly.fasta", 
