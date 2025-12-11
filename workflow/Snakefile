@@ -41,8 +41,12 @@ rule all:
                sample=SAMPLES, outdir=config["outdir"]),
         # Assembly QC summary
         "{outdir}/qc/assemblies/assembly_qc_summary.txt".format(outdir=config["outdir"]),
+        # BUSCO completeness assessment
+        expand("{outdir}/completeness/busco/{sample}/short_summary.specific.{lineage}.{sample}.txt", 
+               sample=SAMPLES, outdir=config["outdir"], lineage=config["busco"]["lineage"]),
 
 # Include rule files
 include: "rules/qc_reads.smk"
 include: "rules/assembly.smk"
 include: "rules/qc_assembly.smk"
+include: "rules/completeness.smk"
