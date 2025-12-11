@@ -32,9 +32,9 @@ rule nanoplot_reads_qc:
         ubam = lambda wildcards: f"{config['bam_dir']}/m84151_251129_025910_s3.hifi_reads.{SAMPLE_TO_BARCODE[wildcards.sample]}.bam",
         bai = "{outdir}/bam_indices/{sample}.bam.bai",
     output:
-        report = "{outdir}/qc/sequencing/nanoplot_report/{sample}_reads_qc_report.html",
-        stats = "{outdir}/qc/sequencing/nanoplot_stats/{sample}_reads_stats.txt",
-        plot = "{outdir}/qc/sequencing/nanoplot_scatter/{sample}_len_vs_qual_scatter.png"
+        report = "{outdir}/qc/sequencing/nanoplot/report/{sample}_nanoplot_QC_report.html",
+        stats = "{outdir}/qc/sequencing/nanoplot/stats/{sample}_nanoplot_QC_stats.txt",
+        plot = "{outdir}/qc/sequencing/nanoplot/scatter/{sample}_nanoplot_QC_len_vs_qual_scatter.png"
     params:
         outdir = "{outdir}/qc/sequencing/nanoplot/{sample}",
         threads = config["nanoplot"]["threads"],

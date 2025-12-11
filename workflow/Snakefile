@@ -27,7 +27,7 @@ print(f"Samples: {SAMPLES}")
 rule all:
     input:
         # QC reports for raw reads - NanoPlot
-        expand("{outdir}/qc/sequencing/nanoplot_report/{sample}_reads_qc_report.html", 
+        expand("{outdir}/qc/sequencing/nanoplot/report/{sample}_nanoplot_QC_report.html", 
                sample=SAMPLES, outdir=config["outdir"]),
         # QC reports for raw reads - longreadsum
         expand("{outdir}/qc/sequencing/longreadsum/{sample}_longReadSum_QC.txt", 
