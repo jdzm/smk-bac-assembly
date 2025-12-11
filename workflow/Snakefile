@@ -1,5 +1,6 @@
 import pandas as pd
 from pathlib import Path
+import sys
 
 # Configuration
 configfile: "../config/config.yaml"
@@ -20,8 +21,8 @@ SAMPLES = samples_df["BioSample_Clean"].tolist()
 # This allows rules to use the original sample name to find BAM files
 SAMPLE_TO_BARCODE = dict(zip(samples_df["BioSample_Clean"], samples_df["BarcodeSimple"]))
 
-print(f"Found {len(SAMPLES)} samples in {config['samples_csv']}")
-print(f"Samples: {SAMPLES}")
+print(f"Found {len(SAMPLES)} samples in {config['samples_csv']}", file=sys.stderr)
+print(f"Samples: {SAMPLES}", file=sys.stderr)
 
 # Define all target outputs
 rule all:
