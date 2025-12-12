@@ -33,20 +33,14 @@ rule all:
         # QC reports for raw reads - longreadsum
         expand("{outdir}/qc/sequencing/longreadsum/{sample}_longReadSum_QC.txt", 
                sample=SAMPLES, outdir=config["outdir"]),
-        # Assembled genomes
-        expand("{outdir}/assemblies/flye/{sample}/assembly.fasta", 
-               sample=SAMPLES, outdir=config["outdir"]),
         # Assembly QC reports
         expand("{outdir}/qc/assemblies/{sample}_assembly_stats.txt", 
                sample=SAMPLES, outdir=config["outdir"]),
         # Assembly QC summary
         "{outdir}/qc/assemblies/assembly_qc_summary.txt".format(outdir=config["outdir"]),
-        # BUSCO lineage database download
-        "{outdir}/completeness/busco/busco_downloads/lineages/{lineage}/refseq_db.faa.gz".format(
+        # BUSCO summary table
+        "{outdir}/completeness/busco/busco_summary_{lineage}.tsv".format(
                outdir=config["outdir"], lineage=config["busco"]["lineage"]),
-        # BUSCO completeness assessment
-        expand("{outdir}/completeness/busco/{sample}/short_summary.specific.{lineage}.{sample}.txt", 
-               sample=SAMPLES, outdir=config["outdir"], lineage=config["busco"]["lineage"]),
 
 # Include rule files
 include: "rules/qc_reads.smk"
