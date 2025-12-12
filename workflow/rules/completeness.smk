@@ -81,3 +81,23 @@ rule busco:
             --out {wildcards.sample} \
           > /dev/null 2> $LOG
         """
+
+rule busco_summary:
+    """
+    Create a summary table from BUSCO results across all samples.
+    Parses the BUSCO short summary files and extracts key metrics into a tabular format.
+    """
+    input:
+        summaries = expand("{outdir}/completeness/busco/{sample}/short_summary.specific.{lineage}.{sample}.txt",
+                          sample=SAMPLES, outdir=config["outdir"], lineage=config["busco"]["lineage"]),
+    output:
+        summary_table = "{outdir}/completeness/busco/busco_summary_{lineage}.tsv",
+    params:
+        lineage = config["busco"]["lineage"],
+    benchmark:
+        "{outdir}/benchmarks/busco_summary_{lineage}.tsv"
+    log:
+        "{outdir}/logs/04_busco_summary_{lineage}.log"
+    script:
+        "../scripts/busco_summary.py"
+        
