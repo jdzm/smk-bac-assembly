@@ -9,7 +9,7 @@ into a tabular format for easy comparison across samples.
 import sys
 import re
 from pathlib import Path
-import pandas as pd
+import pandas as pd # type: ignore
 
 def parse_busco_summary(filepath):
     """
@@ -93,8 +93,8 @@ def parse_busco_summary(filepath):
 
 def main():
     # Get input files from snakemake
-    input_files = snakemake.input.summaries
-    output_file = snakemake.output.summary_table
+    input_files = snakemake.input.summaries # type: ignore
+    output_file = snakemake.output.summary_table # type: ignore
 
     # Parse all summary files
     all_metrics = []
