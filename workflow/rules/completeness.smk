@@ -65,7 +65,6 @@ rule busco:
         INPUT=$(realpath {input.assembly})
         LOG=$(realpath {log})
         WORKDIR=$(realpath {params.busco_workspace})
-        OUTDIR=$ROOT_OUT/completeness/busco/{wildcards.sample}
         BUSCO_DOWNLOADS=$(realpath {params.busco_downloads})
 
         docker run --rm \
@@ -79,6 +78,6 @@ rule busco:
             -i $INPUT -l {params.lineage} \
             --offline --download_path $BUSCO_DOWNLOADS \
             -m genome -f --tar \
-            --out $OUTDIR \
+            --out {wildcards.sample} \
           > /dev/null 2> $LOG
         """
