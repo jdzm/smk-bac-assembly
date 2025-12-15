@@ -17,9 +17,9 @@ rule busco_download:
     threads:
         4
     benchmark:
-        "{outdir}/benchmarks/busco_download_{lineage}.tsv"
+        "{outdir}/benchmarks/04_completeness/busco_download_{lineage}.tsv"
     log:
-        "{outdir}/logs/04_busco_download_{lineage}.log"
+        "{outdir}/logs/04_completeness/busco_download_{lineage}.log"
     shell:
         """
         OUTDIR=$(realpath {wildcards.outdir})
@@ -56,9 +56,9 @@ rule busco:
     threads:
         config["busco"]["threads"]
     benchmark:
-        "{outdir}/benchmarks/busco_{lineage}_{sample}.tsv"
+        "{outdir}/benchmarks/04_completeness/busco_{lineage}_{sample}.tsv"
     log:
-        "{outdir}/logs/04_busco_{lineage}_{sample}.log"
+        "{outdir}/logs/04_completeness/busco_{lineage}_{sample}.log"
     shell:
         """
         ROOT_OUT=$(realpath {wildcards.outdir})
@@ -95,9 +95,9 @@ rule busco_summary:
     params:
         lineage = config["busco"]["lineage"],
     benchmark:
-        "{outdir}/benchmarks/busco_summary_{lineage}.tsv"
+        "{outdir}/benchmarks/04_completeness/busco_summary_{lineage}.tsv"
     log:
-        "{outdir}/logs/04_busco_summary_{lineage}.log"
+        "{outdir}/logs/04_completeness/busco_summary_{lineage}.log"
     script:
         "../scripts/busco_summary.py"
         
