@@ -26,3 +26,11 @@ flye:
 assembly_qc:
   threads: 4
   memory_gb: 8
+
+# BUSCO completeness assessment parameters
+busco:
+  threads: 8
+  memory_gb: 32
+  lineage: aeromonas_odb12  # Lineage database for Aeromonas
+  docker_image: "ezlabgva/busco:v6.0.0_cv1"  # BUSCO Docker image
+
