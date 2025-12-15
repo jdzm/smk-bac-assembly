@@ -13,9 +13,9 @@ rule index_bam:
     resources:
         mem_mb = 2048,
     benchmark:
-        "{outdir}/benchmarks/index_bam_{sample}.tsv"
+        "{outdir}/benchmarks/01_qc_reads/index_bam_{sample}.tsv"
     log:
-        "{outdir}/logs/index_bam_{sample}.log"
+        "{outdir}/logs/01_qc_reads/index_bam_{sample}.log"
     conda:
         "../envs/qc.yaml"
     shell:
@@ -43,9 +43,9 @@ rule nanoplot_reads_qc:
     resources:
         mem_mb = lambda wildcards, attempt: config["nanoplot"]["memory_gb"] * 1024 * attempt,
     benchmark:
-        "{outdir}/benchmarks/nanoplot_reads_qc_{sample}.tsv"
+        "{outdir}/benchmarks/01_qc_reads/nanoplot_reads_qc_{sample}.tsv"
     log:
-        "{outdir}/logs/01_nanoplot_{sample}.log"
+        "{outdir}/logs/01_qc_reads/nanoplot_reads_qc_{sample}.log"
     conda:
         "../envs/qc.yaml"
     shell:
@@ -84,9 +84,9 @@ rule longreadsum_qc:
     resources:
         mem_mb = 4096,
     benchmark:
-        "{outdir}/benchmarks/longreadsum_qc_{sample}.tsv"
+        "{outdir}/benchmarks/01_qc_reads/longreadsum_qc_{sample}.tsv"
     log:
-        "{outdir}/logs/02_longreadsum_{sample}.log"
+        "{outdir}/logs/01_qc_reads/longreadsum_qc_{sample}.log"
     conda:
         "../envs/qc.yaml"
     shell:

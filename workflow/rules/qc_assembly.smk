@@ -16,9 +16,9 @@ rule assembly_qc:
     resources:
         mem_mb = lambda wildcards, attempt: config["assembly_qc"]["memory_gb"] * 1024 * attempt,
     benchmark:
-        "{outdir}/benchmarks/assembly_qc_{sample}.tsv"
+        "{outdir}/benchmarks/03_qc_assembly/assembly_qc_{sample}.tsv"
     log:
-        "{outdir}/logs/03_assembly_qc_{sample}.log"
+        "{outdir}/logs/03_qc_assembly/assembly_qc_{sample}.log"
     conda:
         "../envs/seqkit.yaml"
     shell:
@@ -37,9 +37,9 @@ rule assembly_qc_summary:
     output:
         summary = "{outdir}/qc/assemblies/assembly_qc_summary.txt",
     benchmark:
-        "{outdir}/benchmarks/assembly_qc_summary.tsv"
+        "{outdir}/benchmarks/03_qc_assembly/assembly_qc_summary.tsv"
     log:
-        "{outdir}/logs/03_assembly_qc_summary.log"
+        "{outdir}/logs/03_qc_assembly/assembly_qc_summary.log"
     shell:
         """
         # Create header from first file

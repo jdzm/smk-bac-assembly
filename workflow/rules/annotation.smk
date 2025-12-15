@@ -14,9 +14,9 @@ rule yaml_template:
     threads:
         config["pgap"]["threads"]
     benchmark:
-        "{outdir}/benchmarks/pgap_yaml_{sample}.tsv"
+        "{outdir}/benchmarks/05_pgap/pgap_yaml_{sample}.tsv"
     log:
-        "{outdir}/logs/05_pgap_yaml_{sample}.log"
+        "{outdir}/logs/05_pgap/pgap_yaml_{sample}.log"
     shell:
         """
         # Full paths will break PGAP. Copy the assemblies to the outdir
@@ -50,7 +50,7 @@ rule pgap_taxcheck:
     threads:
         config["pgap"]["threads"]
     benchmark:
-        "{outdir}/benchmarks/pgap_taxcheck_{sample}.tsv"
+        "{outdir}/benchmarks/05_pgap/pgap_taxcheck_{sample}.tsv"
     log:
         "{outdir}/logs/05_pgap/pgap_taxcheck_{sample}.log"
     shell:
