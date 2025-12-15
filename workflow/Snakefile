@@ -27,20 +27,20 @@ print(f"Samples: {SAMPLES}", file=sys.stderr)
 # Define all target outputs
 rule all:
     input:
-        # QC reports for raw reads - NanoPlot
-        expand("{outdir}/qc/sequencing/nanoplot/report/{sample}_nanoplot_QC_report.html", 
-               sample=SAMPLES, outdir=config["outdir"]),
-        # QC reports for raw reads - longreadsum
-        expand("{outdir}/qc/sequencing/longreadsum/{sample}_longReadSum_QC.txt", 
-               sample=SAMPLES, outdir=config["outdir"]),
-        # Assembly QC reports
-        expand("{outdir}/qc/assemblies/{sample}_assembly_stats.txt", 
-               sample=SAMPLES, outdir=config["outdir"]),
-        # Assembly QC summary
-        "{outdir}/qc/assemblies/assembly_qc_summary.txt".format(outdir=config["outdir"]),
-        # BUSCO summary table
-        "{outdir}/completeness/busco/busco_summary_{lineage}.tsv".format(
-               outdir=config["outdir"], lineage=config["busco"]["lineage"]),
+       # QC reports for raw reads - NanoPlot
+       expand("{outdir}/qc/sequencing/nanoplot/report/{sample}_nanoplot_QC_report.html", 
+              sample=SAMPLES, outdir=config["outdir"]),
+       # QC reports for raw reads - longreadsum
+       expand("{outdir}/qc/sequencing/longreadsum/{sample}_longReadSum_QC.txt", 
+              sample=SAMPLES, outdir=config["outdir"]),
+       # Assembly QC reports
+       expand("{outdir}/qc/assemblies/{sample}_assembly_stats.txt", 
+              sample=SAMPLES, outdir=config["outdir"]),
+       # Assembly QC summary
+       "{outdir}/qc/assemblies/assembly_qc_summary.txt".format(outdir=config["outdir"]),
+       # BUSCO Summary table
+       "{outdir}/completeness/busco/busco_summary_{lineage}.tsv".format(
+              outdir=config["outdir"], lineage=config["busco"]["lineage"]),
 
 # Include rule files
 include: "rules/qc_reads.smk"
