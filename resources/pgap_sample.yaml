@@ -1,0 +1,25 @@
+topology: circular
+comment: ''
+organism:
+     genus_species: 'Aeromonas sp.'
+     strain: 'SAMPLE' 
+contact_info:
+     last_name: 'Diaz-Miyar'
+     first_name: 'Juan'
+     email: 'juan.diaz@supsi.ch'
+     organization: 'SUPSI'
+     department: 'Institute of Microbiology'
+     street: 'Via Flora Ruchat-Roncati 15'
+     city: 'Mendrisio'
+     postal_code: '6850'
+     state: 'TI'
+     country: 'Switzerland'
+
+authors:
+    -     author: 
+            first_name: 'Juan'
+            last_name: 'Diaz-Miyar'
+    -    author:
+           first_name: 'Federica'
+           last_name: 'Mauri'
+

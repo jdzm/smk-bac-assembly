@@ -41,9 +41,14 @@ rule all:
        # BUSCO Summary table
        "{outdir}/completeness/busco/busco_summary_{lineage}.tsv".format(
               outdir=config["outdir"], lineage=config["busco"]["lineage"]),
+       # PGAP taxcheck
+       expand("{outdir}/annotation/taxcheck/{sample}.ani-tax-report.txt",
+              sample = SAMPLES, outdir=config["outdir"]),
+
 
 # Include rule files
 include: "rules/qc_reads.smk"
 include: "rules/assembly.smk"
 include: "rules/qc_assembly.smk"
 include: "rules/completeness.smk"
+include: "rules/annotation.smk"
