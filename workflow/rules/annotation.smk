@@ -33,3 +33,47 @@ rule yaml_template:
         sed "s+SAMPLE+{wildcards.sample}+" {params.sample_temp} > {output.sample_yaml} 2>> {log}
         """
 
+rule pgap_taxcheck: 
+    """
+    Run PGAP (Prokaryotic Genome Annotation Pipeline) for taxonomic check of assemblies.
+    """
+    input:
+        meta_yaml = "{outdir}/annotation/{sample}/{sample}.meta.yaml",
+        sample_yaml = "{outdir}/annotation/{sample}/{sample}.yaml",
+    output:
+        ani_check = "{outdir}/annotation/taxcheck/{sample}.ani-tax-report.txt",
+    params:
+        pgap_exec = config["pgap"]["pgap_exec"],
+        pgap_version = config["pgap"]["version"],
+        pgap_memory = config["pgap"]["memory_gb"],
+        rundir_name = "run_taxcheck",
+    threads:
+        config["pgap"]["threads"]
+    benchmark:
+        "{outdir}/benchmarks/pgap_taxcheck_{sample}.tsv"
+    log:
+        "{outdir}/logs/05_pgap/pgap_taxcheck_{sample}.log"
+    shell:
+        """
+        # get full paths
+        METAYAML=$(realpath {input.meta_yaml})
+        OUTDIR=$(dirname $METAYAML)/{params.rundir_name}
+        OUTNAME=$(realpath {output.ani_check})
+        LOG=$(realpath {log})
+        
+        # if {params.rundir_name} exists from a previous run, remove it
+        if [ -d $OUTDIR ]; then
+            rm -rf $OUTDIR
+        fi
+
+        cd $(dirname $METAYAML)
+        echo "Running PGAP version {params.pgap_version} for taxonomic check" > $LOG 2>&1
+
+        {params.pgap_exec} \
+            --taxcheck-only \
+            --no-self-update --no-internet -n \
+            -c {threads} -m {params.pgap_memory}g \
+            -o {params.rundir_name} {wildcards.sample}.meta.yaml >> $LOG 2>&1
+
+        cp {params.rundir_name}/ani-tax-report.txt $OUTNAME >> $LOG
+        """
