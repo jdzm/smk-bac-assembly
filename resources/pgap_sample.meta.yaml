@@ -1,0 +1,6 @@
+fasta:
+        class: File
+        location: asm_SAMPLE_CONTIG.fasta
+submol: 
+        class: File
+        location: SAMPLE_CONTIG.yaml
