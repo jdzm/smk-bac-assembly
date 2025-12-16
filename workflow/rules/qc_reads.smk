@@ -66,40 +66,6 @@ rule nanoplot_reads_qc:
         rm -rf {params.outdir}
         """
 
-rule longreadsum_qc:
-    """
-    Run longreadsum on BAM files for detailed long-read QC analysis.
-    Provides comprehensive statistics on read characteristics and quality.
-    """
-    input:
-        ubam = lambda wildcards: f"{config['bam_dir']}/m84151_251129_025910_s3.hifi_reads.{SAMPLE_TO_BARCODE[wildcards.sample]}.bam",
-        bai = "{outdir}/bam_indices/{sample}.bam.bai",
-    output:
-        summary = "{outdir}/qc/sequencing/longreadsum/{sample}_longReadSum_QC.txt",
-        html = "{outdir}/qc/sequencing/longreadsum/{sample}_longReadSum_QC.html",
-    params:
-        outdir = "{outdir}/qc/sequencing/longreadsum/{sample}",
-    threads:
-        4
-    resources:
-        mem_mb = 4096,
-    benchmark:
-        "{outdir}/benchmarks/01_qc_reads/longreadsum_qc_{sample}.tsv"
-    log:
-        "{outdir}/logs/01_qc_reads/longreadsum_qc_{sample}.log"
-    conda:
-        "../envs/qc.yaml"
-    shell:
-        """  
-        longreadsum bam \
-            -i {input.ubam} \
-            -o {params.outdir} \
-            --log {log} > {log} 2>&1
-        
-        mv {params.outdir}/bam_summary.txt {output.summary} 2>> {log}
-        mv {params.outdir}/QC_bam.html {output.html} 2>> {log}
-        """
-
 rule nanoplot_qc_summary:
     """
     Create a summary table of NanoPlot QC statistics for all samples.

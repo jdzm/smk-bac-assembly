@@ -29,9 +29,6 @@ rule all:
     input:
        # Sequencing QC summary (NanoPlot)
        "{outdir}/qc/sequencing/nanoplot/nanoplot_qc_summary.tsv".format(outdir=config["outdir"]),
-       # QC reports for raw reads - longreadsum
-       expand("{outdir}/qc/sequencing/longreadsum/{sample}_longReadSum_QC.txt", 
-              sample=SAMPLES, outdir=config["outdir"]),
        # Assembly QC reports
        expand("{outdir}/qc/assemblies/{sample}_assembly_stats.txt", 
               sample=SAMPLES, outdir=config["outdir"]),
