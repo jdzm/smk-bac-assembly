@@ -83,16 +83,18 @@ def parse_taxcheck_report(filepath):
                     continue
                 
                 # Parse the table line
-                # Split by whitespace and extract ANI value and organism
-                parts = line.split()
-                if len(parts) >= 1 and parts[0].replace('.', '').isdigit():
-                    ani_value = float(parts[0])
+                # Pattern: ANI value at start, then extract organism name before (GCA or (GCF
+                ani_match = re.match(r'\s*(\d+\.\d+)\s+', line)
+                if ani_match:
+                    ani_value = float(ani_match.group(1))
                     
-                    # Find the organism name - it starts after the Assembly ID number
-                    # Look for the pattern: multiple digits followed by organism name
-                    org_match = re.search(r'\s(\d{6,})\s+(\S)\s+(.+?)\s+\(GCA', line)
+                    # Extract organism name - everything between last 3-digit flag and (GCA
+                    # Looking for pattern: space + single char flag + space + organism name + space + (GCA
+                    org_match = re.search(r'\s[A-Z]?\s+([A-Za-z][\w\s\.]+?)\s+\(GC[AF]', line)
                     if org_match:
-                        organism = org_match.group(3).strip()
+                        organism = org_match.group(1).strip()
+                        # Remove trailing numbers if present
+                        organism = re.sub(r'\s+\d+$', '', organism)
                         hit_count += 1
                         metrics[f'Hit_{hit_count}_Organism'] = organism
                         metrics[f'Hit_{hit_count}_ANI'] = ani_value
