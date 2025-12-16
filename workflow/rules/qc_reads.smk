@@ -99,3 +99,40 @@ rule longreadsum_qc:
         mv {params.outdir}/bam_summary.txt {output.summary} 2>> {log}
         mv {params.outdir}/QC_bam.html {output.html} 2>> {log}
         """
+
+rule nanoplot_qc_summary:
+    """
+    Create a summary table of NanoPlot QC statistics for all samples.
+    Combines stats from individual sample reports into a single table with columns: sample, metric, value.
+    """
+    input:
+        stats = expand("{outdir}/qc/sequencing/nanoplot/stats/{sample}_nanoplot_QC_stats.txt", 
+                       sample=SAMPLES, outdir=config["outdir"])
+    output:
+        summary = "{outdir}/qc/sequencing/nanoplot/nanoplot_qc_summary.tsv"
+    benchmark:
+        "{outdir}/benchmarks/01_qc_reads/nanoplot_qc_summary.tsv"
+    log:
+        "{outdir}/logs/01_qc_reads/nanoplot_qc_summary.log"
+    shell:
+        """
+        echo -e "sample\tmetric\tvalue" > {output.summary}
+        
+        for file in {input.stats}; do
+            sample=$(basename "$file" _nanoplot_QC_stats.txt)
+            awk -F'\t' 'NR>1 {{
+                metric = $1
+                value = $2
+                if (metric ~ /^longest_read/) next
+                if (metric ~ /^highest_Q_read/) next
+                if (metric ~ /^Reads >Q/ && metric != "Reads >Q30:") next
+                if (metric == "Reads >Q30:") {{
+                    if (match(value, /\\([0-9]+\\.[0-9]+%\\)/)) {{
+                        value = substr(value, RSTART+1, RLENGTH-2)
+                    }}
+                    metric = "reads_higher_Q30"
+                }}
+                print "'$sample'\t" metric "\t" value
+            }}' "$file" >> {output.summary}
+        done
+        """
