@@ -44,6 +44,8 @@ rule all:
        # PGAP taxcheck
        expand("{outdir}/annotation/taxcheck/{sample}.ani-tax-report.txt",
               sample = SAMPLES, outdir=config["outdir"]),
+       # Taxcheck summary table
+       "{outdir}/annotation/taxcheck_summary.tsv".format(outdir=config["outdir"]),
 
 
 # Include rule files
