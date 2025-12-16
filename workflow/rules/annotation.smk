@@ -77,3 +77,21 @@ rule pgap_taxcheck:
 
         cp {params.rundir_name}/ani-tax-report.txt $OUTNAME >> $LOG
         """
+
+rule taxcheck_summary:
+    """
+    Create a summary table from PGAP taxcheck ANI reports.
+    Extracts best match, status, confidence, and top ANI hits for all samples.
+    """
+    input:
+        reports = expand("{outdir}/annotation/taxcheck/{sample}.ani-tax-report.txt",
+                        sample=SAMPLES, outdir="{outdir}"),
+    output:
+        summary_table = "{outdir}/annotation/taxcheck_summary.tsv",
+    benchmark:
+        "{outdir}/benchmarks/05_pgap/taxcheck_summary.tsv"
+    log:
+        "{outdir}/logs/05_pgap/taxcheck_summary.log"
+    script:
+        "../scripts/taxcheck_summary.py"
+
