@@ -8,13 +8,19 @@ This workflow automates the complete pipeline for bacterial genome assembly:
 1. **QC on raw reads** - NanoPlot generates comprehensive reports on sequencing data
 2. **Assembly** - Flye assembler produces high-quality long-read assemblies
 3. **Assembly QC** - Seqkit generates assembly statistics and summary reports
+4. **Completeness assessment** - BUSCO evaluates assembly completeness against conserved orthologs
+5. **Taxonomic validation** - PGAP performs taxonomic classification and validation
 
 ## Features
 - Modular design with separate rule files for each step
 - Conda environment management for reproducibility
+- Docker containerization for BUSCO and PGAP
 - Comprehensive logging and output organization
 - Automated sample discovery from CSV file
 - Support for batch processing multiple samples
+- Completeness assessment with BUSCO
+- Taxonomic validation with PGAP
+- Summary tables for QC and taxonomic metrics
 
 ## Requirements
 - Snakemake 7.0+
@@ -97,14 +103,30 @@ snakemake --dag | dot -Tsvg > ../images/rulegraph.svg
 - Combines QC metrics from all samples into a single summary table
 - Facilitates comparison across all samples
 
+### 7. Completeness Assessment (`busco_run`)
+- Evaluates assembly completeness using BUSCO
+- Compares against conserved bacterial orthologs
+- Provides completeness scores and missing genes analysis
+
+### 8. Taxonomic Validation (`pgap_taxcheck`)
+- Performs taxonomic classification using PGAP
+- Validates assembly taxonomy with ANI-based methods
+- Generates detailed taxonomic reports
+
+### 9. Summary Tables (`nanoplot_qc_summary`, `taxcheck_summary`)
+- Creates consolidated QC summary from NanoPlot stats
+- Generates taxonomic validation summary with top ANI hits
+
 ## Output Structure
 ```
 results/
 ├── qc/
 │   ├── sequencing/
-│   │   ├── nanoplot_report/
-│   │   ├── nanoplot_stats/
-│   │   └── nanoplot_scatter/
+│   │   └── nanoplot/
+│   │       ├── report/
+│   │       ├── stats/
+│   │       ├── scatter/
+│   │       └── nanoplot_qc_summary.tsv
 │   └── assemblies/
 │       ├── {sample}_assembly_stats.txt
 │       └── assembly_qc_summary.txt
@@ -114,6 +136,17 @@ results/
 │           ├── assembly.fasta
 │           ├── assembly_graph.gfa
 │           └── assembly_info.txt
+├── completeness/
+│   └── busco/
+│       ├── {sample}/
+│       │   ├── full_table.tsv
+│       │   ├── missing_busco_list.tsv
+│       │   └── short_summary.txt
+│       └── busco_summary_{lineage}.tsv
+├── annotation/
+│   ├── taxcheck/
+│   │   ├── {sample}.ani-tax-report.txt
+│   │   └── taxcheck_summary.tsv
 ├── benchmarks/
 └── logs/
 ```
@@ -131,6 +164,8 @@ Test dataset in `test_data/`:
 - **NanoPlot** - Long-read QC and visualization
 - **Flye** - Long-read de novo assembly
 - **Seqkit** - Sequence toolkit for statistics
+- **BUSCO** - Benchmarking Universal Single-Copy Orthologs for completeness assessment
+- **PGAP** - Prokaryotic Genome Annotation Pipeline for taxonomic validation
 - **Samtools** - BAM file manipulation
 
 ## Citation
@@ -139,6 +174,8 @@ If you use this workflow, please cite the respective tools:
 - Flye: Kolmogorov M, et al. Assembly of long, error-prone reads using repeat graphs. Nat Biotechnol. 2019.
 - NanoPlot: De Coster W, et al. NanoPlot: visualizing and correcting long reads. Bioinformatics. 2017.
 - Seqkit: Shen W, et al. SeqKit: a cross-platform and ultrafast toolkit for FASTA/Q file manipulation. PLoS ONE. 2016.
+- BUSCO: Seppey M, et al. BUSCO: assessing genome assembly and annotation completeness. Methods Mol Biol. 2019.
+- PGAP: Tatusova T, et al. NCBI prokaryotic genome annotation pipeline. Nucleic Acids Res. 2016.
 
 ## License
 This project is licensed under the MIT License - see [LICENSE.md](LICENSE.md) for details.
