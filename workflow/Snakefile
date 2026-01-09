@@ -42,9 +42,10 @@ rule all:
               sample = SAMPLES, outdir=config["outdir"]),
        # Taxcheck summary table
        "{outdir}/annotation/taxcheck_summary.tsv".format(outdir=config["outdir"]),
+       # Bakta annotations
+       expand("{outdir}/annotation/bakta/{sample}/{sample}.gff3",
+              sample = SAMPLES, outdir=config["outdir"]),
 
-
-# Include rule files
 include: "rules/qc_reads.smk"
 include: "rules/assembly.smk"
 include: "rules/qc_assembly.smk"
