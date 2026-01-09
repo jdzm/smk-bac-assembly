@@ -39,3 +39,11 @@ pgap:
   memory_gb: 5
   pgap_exec: "$HOME/tools/pgap/scripts/pgap.py"
   version: ncbi/pgap/2025-05-06.build7983
+
+bakta:
+  threads: 4
+  memory_gb: 8
+  db_version: light
+  genus: Aeromonas
+  docker_image: "oschwengers/bakta:v1.11.4"
+  db_path: "/home/bioinfoserver/references/databases/bakta/"
