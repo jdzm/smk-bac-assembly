@@ -52,7 +52,7 @@ sample_2,bc2171--bc2171
 ```
 
 ### Config File
-Copy the config file `cp resources/config_template.yaml config/config.yaml`, then modify it to set:
+Rename/copy the config file `cp config/config_template.yaml config/config.yaml`, then modify it to set:
 - `bam_dir`: Path to your BAM files
 - `outdir`: Output directory for results
 - `flye.genome_size`: Approximate genome size for your organism
