@@ -1,28 +1,5 @@
 # Rules for QC on raw long reads using NanoPlot
 
-rule index_bam:
-    """
-    Index BAM file for NanoPlot.
-    Creates a .bai index file required by NanoPlot.
-    """
-    input:
-        bam = lambda wildcards: f"{config['bam_dir']}/m84151_251129_025910_s3.hifi_reads.{SAMPLE_TO_BARCODE[wildcards.sample]}.bam",
-    output:
-        bai = "{outdir}/bam_indices/{sample}.bam.bai",
-    threads: 1
-    resources:
-        mem_mb = 2048,
-    benchmark:
-        "{outdir}/benchmarks/01_qc_reads/index_bam_{sample}.tsv"
-    log:
-        "{outdir}/logs/01_qc_reads/index_bam_{sample}.log"
-    conda:
-        "../envs/qc.yaml"
-    shell:
-        """
-        samtools index {input.bam} {output.bai} > {log} 2>&1
-        """
-
 rule nanoplot_reads_qc:
     """
     Run NanoPlot on BAM files to generate QC reports for raw reads.
