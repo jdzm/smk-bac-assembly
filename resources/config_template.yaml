@@ -45,5 +45,4 @@ bakta:
   memory_gb: 8
   db_version: light
   genus: Aeromonas
-  docker_image: "oschwengers/bakta:v1.11.4"
   db_path: "/home/bioinfoserver/references/databases/bakta/"
