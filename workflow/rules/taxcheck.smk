@@ -5,9 +5,9 @@ rule yaml_template:
     input:
         assembly = "{outdir}/assemblies/flye/{sample}/assembly.fasta",
     output:
-        meta_yaml = "{outdir}/annotation/{sample}/{sample}.meta.yaml",
-        sample_yaml = "{outdir}/annotation/{sample}/{sample}.yaml",
-        assembly = "{outdir}/annotation/{sample}/{sample}.assembly.fasta",
+        meta_yaml = "{outdir}/annotation/pgap/{sample}/{sample}.meta.yaml",
+        sample_yaml = "{outdir}/annotation/pgap/{sample}/{sample}.yaml",
+        assembly = "{outdir}/annotation/pgap/{sample}/{sample}.assembly.fasta",
     params:
         meta_temp = "../resources/pgap_sample.meta.yaml",
         sample_temp = "../resources/pgap_sample.yaml",
@@ -38,8 +38,8 @@ rule pgap_taxcheck:
     Run PGAP (Prokaryotic Genome Annotation Pipeline) for taxonomic check of assemblies.
     """
     input:
-        meta_yaml = "{outdir}/annotation/{sample}/{sample}.meta.yaml",
-        sample_yaml = "{outdir}/annotation/{sample}/{sample}.yaml",
+        meta_yaml = "{outdir}/annotation/pgap/{sample}/{sample}.meta.yaml",
+        sample_yaml = "{outdir}/annotation/pgap/{sample}/{sample}.yaml",
     output:
         ani_check = "{outdir}/annotation/taxcheck/{sample}.ani-tax-report.txt",
     params:
