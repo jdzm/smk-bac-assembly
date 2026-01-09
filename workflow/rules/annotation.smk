@@ -34,3 +34,27 @@ rule bakta_annot:
             > {log} 2>&1
         """
 
+
+rule amr_summary:
+    """
+    Extract AMR (Antimicrobial Resistance) genes from BAKTA annotation TSV.
+    Filters for NCBIProtein and NCBIFam entries and creates summary table.
+    """
+    input:
+        tsv = "{outdir}/annotation/bakta/{sample}/{sample}.tsv",
+    output:
+        amr_summary = "{outdir}/annotation/bakta/{sample}/{sample}_amr_summary.tsv",
+    params:
+        sample = "{sample}",
+    benchmark:
+        "{outdir}/benchmarks/06_annotation/amr_summary_{sample}.tsv"
+    log:
+        "{outdir}/logs/06_annotation/amr_summary_{sample}.log"
+    shell:
+        """
+        grep -E "NCBIProtein|NCBIFam" {input.tsv} | \
+        awk -v var="{params.sample}" -F'\t' 'BEGIN {{OFS = FS}} {{print var,$1,$7,$8}}' \
+        > {output.amr_summary} 2> {log}
+        """
+
+
