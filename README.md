@@ -10,6 +10,7 @@ This workflow automates the complete pipeline for bacterial genome assembly:
 3. **Assembly QC** - Seqkit generates assembly statistics and summary reports
 4. **Completeness assessment** - BUSCO evaluates assembly completeness against conserved orthologs
 5. **Taxonomic validation** - PGAP performs taxonomic classification and validation
+6. **Genome annotation** - Bakta provides comprehensive prokaryotic genome annotation
 
 ## Features
 - Modular design with separate rule files for each step
@@ -20,6 +21,7 @@ This workflow automates the complete pipeline for bacterial genome assembly:
 - Support for batch processing multiple samples
 - Completeness assessment with BUSCO
 - Taxonomic validation with PGAP
+- Genome annotation with Bakta
 - Summary tables for QC and taxonomic metrics
 
 ## Requirements
@@ -36,12 +38,13 @@ cd smk-bac-assembly
 
 2. Install Snakemake (if not already installed):
 ```bash
-conda install -c bioconda snakemake
+conda create -n smk -c bioconda snakemake
+conda activate smk
 ```
 
 ## Configuration
 ### Sample Setup
-1. Prepare a CSV file with your samples and barcodes (and store it as `config/samples.csv`):
+1. This workflow is prepared to use the CSV handed over by NGSP. Just copy it and store it as `config/samples.csv`:
 ```
 BioSample,Barcode
 sample_1,bc2170--bc2170
@@ -49,32 +52,19 @@ sample_2,bc2171--bc2171
 ```
 
 ### Config File
-Edit `config/config.yaml` to set:
+Copy the config file `cp resources/config_template.yaml config/config.yaml`, then modify it to set:
 - `bam_dir`: Path to your BAM files
 - `outdir`: Output directory for results
 - `flye.genome_size`: Approximate genome size for your organism
 - Thread and memory allocations for each tool
+- Location of the Bakta Database `db_path`
 
 ## Usage
-### Dry Run
-Test the workflow without executing:
-```bash
-cd workflow
-snakemake -n --cores 1
-```
-
-### Full Execution
 Run the complete workflow:
 ```bash
+conda activate smk
 cd workflow
 snakemake --cores 32 --use-conda
-```
-
-### Generate DAG
-Visualize the workflow structure:
-```bash
-cd workflow
-snakemake --dag | dot -Tsvg > ../images/rulegraph.svg
 ```
 
 ## Workflow Steps
@@ -83,7 +73,7 @@ snakemake --dag | dot -Tsvg > ../images/rulegraph.svg
 - Index files are marked as temporary and automatically cleaned up
 
 ### 2. Quality Control on Raw Reads (`nanoplot_reads_qc`)
-- Generates comprehensive sequencing statistics
+- Generates comprehensive sequencing statistics with NanoPlot
 - Creates visualizations of read quality and length distributions
 - Outputs HTML report and tabular statistics
 
@@ -104,8 +94,7 @@ snakemake --dag | dot -Tsvg > ../images/rulegraph.svg
 - Facilitates comparison across all samples
 
 ### 7. Completeness Assessment (`busco_run`)
-- Evaluates assembly completeness using BUSCO
-- Compares against conserved bacterial orthologs
+- Evaluates assembly completeness using BUSCO against conserved bacterial orthologs
 - Provides completeness scores and missing genes analysis
 
 ### 8. Taxonomic Validation (`pgap_taxcheck`)
@@ -113,9 +102,15 @@ snakemake --dag | dot -Tsvg > ../images/rulegraph.svg
 - Validates assembly taxonomy with ANI-based methods
 - Generates detailed taxonomic reports
 
-### 9. Summary Tables (`nanoplot_qc_summary`, `taxcheck_summary`)
+### 9. Summary Tables (`nanoplot_qc_summary`, `busco_summary`, `taxcheck_summary`)
 - Creates consolidated QC summary from NanoPlot stats
+- Generates BUSCO completeness summary across samples
 - Generates taxonomic validation summary with top ANI hits
+
+### 10. Genome Annotation (`bakta_annot`)
+- Annotates assembled genomes using Bakta
+- Identifies genes, CDS, tRNAs, tmRNAs, rRNAs, ncRNAs, and CRISPR arrays
+- Identifies AMR genes with AMRFinderPlus
 
 ## Output Structure
 ```
@@ -147,6 +142,9 @@ results/
 │   ├── taxcheck/
 │   │   ├── {sample}.ani-tax-report.txt
 │   │   └── taxcheck_summary.tsv
+│   └── bakta/
+│       └── {sample}/
+│           └── {sample}.gff3
 ├── benchmarks/
 └── logs/
 ```
@@ -166,6 +164,7 @@ Test dataset in `test_data/`:
 - **Seqkit** - Sequence toolkit for statistics
 - **BUSCO** - Benchmarking Universal Single-Copy Orthologs for completeness assessment
 - **PGAP** - Prokaryotic Genome Annotation Pipeline for taxonomic validation
+- **Bakta** - Rapid and standardized annotation of bacterial genomes
 - **Samtools** - BAM file manipulation
 
 ## Citation
@@ -176,6 +175,7 @@ If you use this workflow, please cite the respective tools:
 - Seqkit: Shen W, et al. SeqKit: a cross-platform and ultrafast toolkit for FASTA/Q file manipulation. PLoS ONE. 2016.
 - BUSCO: Seppey M, et al. BUSCO: assessing genome assembly and annotation completeness. Methods Mol Biol. 2019.
 - PGAP: Tatusova T, et al. NCBI prokaryotic genome annotation pipeline. Nucleic Acids Res. 2016.
+- Bakta: Schwengers O, et al. Bakta: rapid and standardized annotation of bacterial genomes via alignment-free sequence identification. Microb Genom. 2021.
 
 ## License
 This project is licensed under the MIT License - see [LICENSE.md](LICENSE.md) for details.
