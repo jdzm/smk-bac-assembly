@@ -8,7 +8,7 @@ rule prepare_fastq:
     input:
         bam = lambda wildcards: f"{config['bam_dir']}/m84151_251129_025910_s3.hifi_reads.{SAMPLE_TO_BARCODE[wildcards.sample]}.bam",
     output:
-        fastq_gz = "{outdir}/assemblies/flye/{sample}/{sample}.fastq.gz",
+        fastq_gz = "{outdir}/fastq/{sample}/{sample}.fastq.gz",
     params:
         threads = 4,
     threads:
@@ -33,7 +33,7 @@ rule flye_assembly:
     Flye is a de novo assembler specifically designed for long reads (PacBio, Oxford Nanopore).
     """
     input:
-        fastq_gz = "{outdir}/assemblies/flye/{sample}/{sample}.fastq.gz",
+        fastq_gz = "{outdir}/fastq/{sample}/{sample}.fastq.gz",
     output:
         assembly = "{outdir}/assemblies/flye/{sample}/assembly.fasta",
         graph = "{outdir}/assemblies/flye/{sample}/assembly_graph.gfa",
