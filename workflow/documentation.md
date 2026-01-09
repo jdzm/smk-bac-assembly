@@ -75,6 +75,7 @@ All tool outputs are captured in `results/logs/`:
 - `04_completeness/busco_*.log`: BUSCO completeness logs
 - `05_pgap/pgap_taxcheck_*.log`: PGAP taxonomic validation logs
 - `06_annotation/bakta_annot_*.log`: Bakta annotation logs
+- `06_annotation/amr_summary_*.log`: AMR summary extraction logs
 
 ## Output Files
 ### Sequencing QC Outputs
@@ -103,11 +104,12 @@ Located in `results/completeness/`:
 
 ### Annotation Outputs
 Located in `results/annotation/`:
-- **bakta/{sample}/{sample}.gff3**: GFF3 annotation file
+- **bakta/{sample}/{sample}.tsv**: Main annotation feature table (TSV format)
 - **bakta/{sample}/{sample}.gbk**: GenBank file
 - **bakta/{sample}/{sample}.faa**: Protein sequences
 - **bakta/{sample}/{sample}.fna**: Nucleotide sequences
-- **bakta/{sample}/{sample}.tsv**: Feature table
+- **bakta/{sample}/{sample}_amr_summary.tsv**: AMR genes summary table
+
 - **bakta/{sample}/{sample}.txt**: Summary statistics
 - **taxcheck/{sample}.ani-tax-report.txt**: PGAP taxonomic validation report
 - **taxcheck/taxcheck_summary.tsv**: Taxonomic validation summary across samples

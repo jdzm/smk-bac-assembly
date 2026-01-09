@@ -111,6 +111,13 @@ snakemake --cores 32 --use-conda
 - Annotates assembled genomes using Bakta
 - Identifies genes, CDS, tRNAs, tmRNAs, rRNAs, ncRNAs, and CRISPR arrays
 - Identifies AMR genes with AMRFinderPlus
+- Outputs annotation results in TSV format
+
+### 11. AMR Summary (`amr_summary`)
+- Extracts antimicrobial resistance genes from Bakta annotations
+- Filters for NCBI Protein and NCBI Family entries
+- Creates summary table with sample, contig, gene, and product information
+
 
 ## Output Structure
 ```
@@ -144,7 +151,8 @@ results/
 │   │   └── taxcheck_summary.tsv
 │   └── bakta/
 │       └── {sample}/
-│           └── {sample}.gff3
+│           ├── {sample}.tsv
+│           └── {sample}_amr_summary.tsv
 ├── benchmarks/
 └── logs/
 ```
