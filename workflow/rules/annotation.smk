@@ -6,7 +6,7 @@ rule bakta_annot:
     input:
         assembly = "{outdir}/assemblies/flye/{sample}/assembly.fasta",
     output:
-        gff = "{outdir}/annotation/bakta/{sample}/{sample}.gff3",
+        tsv = "{outdir}/annotation/bakta/{sample}/{sample}.tsv",
     params:
         output_dir = "{outdir}/annotation/bakta/{sample}",
         prefix = "{sample}",
