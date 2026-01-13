@@ -6,8 +6,7 @@ rule nanoplot_reads_qc:
     NanoPlot creates comprehensive visualizations and statistics for long reads.
     """
     input:
-        ubam = lambda wildcards: f"{config['bam_dir']}/m84151_251129_025910_s3.hifi_reads.{SAMPLE_TO_BARCODE[wildcards.sample]}.bam",
-        bai = "{outdir}/bam_indices/{sample}.bam.bai",
+        fastq = lambda wildcards: "{outdir}/fastq/{sample}/{sample}.fastq.gz",
     output:
         report = "{outdir}/qc/sequencing/nanoplot/report/{sample}_nanoplot_QC_report.html",
         stats = "{outdir}/qc/sequencing/nanoplot/stats/{sample}_nanoplot_QC_stats.txt",
@@ -28,7 +27,7 @@ rule nanoplot_reads_qc:
     shell:
         """
         NanoPlot \
-            --ubam {input.ubam} \
+            --fastq {input.fastq} \
             --threads {params.threads} \
             --outdir {params.outdir} \
             --prefix {wildcards.sample}_ \
