@@ -51,7 +51,9 @@ rule all:
 
 
 include: "rules/qc_reads.smk"
+include: "rules/prep_input.smk"
 include: "rules/assembly.smk"
 include: "rules/qc_assembly.smk"
 include: "rules/completeness.smk"
+include: "rules/taxcheck.smk"
 include: "rules/annotation.smk"
