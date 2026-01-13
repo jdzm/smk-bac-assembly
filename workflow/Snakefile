@@ -27,28 +27,27 @@ print(f"Samples: {SAMPLES}", file=sys.stderr)
 # Define all target outputs
 rule all:
     input:
-       # QC reports for raw reads - NanoPlot
-       expand("{outdir}/qc/sequencing/nanoplot/report/{sample}_nanoplot_QC_report.html", 
-              sample=SAMPLES, outdir=config["outdir"]),
-       # QC reports for raw reads - longreadsum
-       expand("{outdir}/qc/sequencing/longreadsum/{sample}_longReadSum_QC.txt", 
-              sample=SAMPLES, outdir=config["outdir"]),
-       # Assembly QC reports
-       expand("{outdir}/qc/assemblies/{sample}_assembly_stats.txt", 
-              sample=SAMPLES, outdir=config["outdir"]),
+       # Sequencing QC summary (NanoPlot)
+       "{outdir}/qc/sequencing/nanoplot/nanoplot_qc_summary.tsv".format(outdir=config["outdir"]),
        # Assembly QC summary
        "{outdir}/qc/assemblies/assembly_qc_summary.txt".format(outdir=config["outdir"]),
        # BUSCO Summary table
        "{outdir}/completeness/busco/busco_summary_{lineage}.tsv".format(
               outdir=config["outdir"], lineage=config["busco"]["lineage"]),
-       # PGAP taxcheck
-       expand("{outdir}/annotation/taxcheck/{sample}.ani-tax-report.txt",
+       # Taxcheck summary table
+       "{outdir}/annotation/taxcheck_summary.tsv".format(outdir=config["outdir"]),
+       # Bakta annotations
+       expand("{outdir}/annotation/bakta/{sample}/{sample}.tsv",
+              sample = SAMPLES, outdir=config["outdir"]),
+       # AMR summary
+       expand("{outdir}/annotation/bakta/{sample}/{sample}_amr_summary.tsv",
               sample = SAMPLES, outdir=config["outdir"]),
 
 
-# Include rule files
 include: "rules/qc_reads.smk"
+include: "rules/prep_input.smk"
 include: "rules/assembly.smk"
 include: "rules/qc_assembly.smk"
 include: "rules/completeness.smk"
+include: "rules/taxcheck.smk"
 include: "rules/annotation.smk"

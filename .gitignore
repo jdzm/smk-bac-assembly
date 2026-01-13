@@ -4,8 +4,9 @@ final/
 tmp/
 input/
 
-# Snakemake folder
+# Snakemake folder and config
 .snakemake/
+config/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
