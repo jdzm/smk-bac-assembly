@@ -29,17 +29,11 @@ rule all:
     input:
        # Sequencing QC summary (NanoPlot)
        "{outdir}/qc/sequencing/nanoplot/nanoplot_qc_summary.tsv".format(outdir=config["outdir"]),
-       # Assembly QC reports
-       expand("{outdir}/qc/assemblies/{sample}_assembly_stats.txt", 
-              sample=SAMPLES, outdir=config["outdir"]),
        # Assembly QC summary
        "{outdir}/qc/assemblies/assembly_qc_summary.txt".format(outdir=config["outdir"]),
        # BUSCO Summary table
        "{outdir}/completeness/busco/busco_summary_{lineage}.tsv".format(
               outdir=config["outdir"], lineage=config["busco"]["lineage"]),
-       # PGAP taxcheck
-       expand("{outdir}/annotation/taxcheck/{sample}.ani-tax-report.txt",
-              sample = SAMPLES, outdir=config["outdir"]),
        # Taxcheck summary table
        "{outdir}/annotation/taxcheck_summary.tsv".format(outdir=config["outdir"]),
        # Bakta annotations
