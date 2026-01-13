@@ -9,8 +9,6 @@ rule prepare_fastq:
         bam = lambda wildcards: f"{config['bam_dir']}/m84151_251129_025910_s3.hifi_reads.{SAMPLE_TO_BARCODE[wildcards.sample]}.bam",
     output:
         fastq_gz = "{outdir}/fastq/{sample}/{sample}.fastq.gz",
-    params:
-        threads = 4,
     threads:
         4
     resources:
@@ -23,7 +21,7 @@ rule prepare_fastq:
         "../envs/flye.yaml"
     shell:
         """
-        samtools fastq -@ {params.threads} {input.bam} 2>{log} | \
+        samtools fastq -@ {threads} {input.bam} 2>{log} | \
             gzip -c > {output.fastq_gz} 2>>{log}
         """
 
@@ -50,4 +48,3 @@ rule index_bam:
         """
         samtools index {input.bam} {output.bai} > {log} 2>&1
         """
-        
