@@ -1,6 +1,6 @@
 import pandas as pd
 from pathlib import Path
-import sys, re, import os
+import sys, re, os
 
 # Configuration
 configfile: "../config/config.yaml"
