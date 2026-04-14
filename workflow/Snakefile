@@ -1,6 +1,6 @@
 import pandas as pd
 from pathlib import Path
-import sys
+import sys, re, import os
 
 # Configuration
 configfile: "../config/config.yaml"
@@ -10,9 +10,6 @@ samples_df = pd.read_csv(config["samples_csv"])
 
 # Sanitize sample names: replace hyphens with underscores for downstream compatibility
 samples_df["BioSample_Clean"] = samples_df["BioSample"].str.replace("-", "_", regex=False)
-
-# Extract the first barcode from the range (e.g., "bc2170--bc2170" -> "bc2170")
-samples_df["BarcodeSimple"] = samples_df["Barcode"].str.split("--").str[0]
 
 # Use sanitized sample names for workflow
 SAMPLES = samples_df["BioSample_Clean"].tolist()
