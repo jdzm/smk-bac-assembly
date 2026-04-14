@@ -6,6 +6,10 @@ samples_csv: "../config/samples.csv"
 # Path to the directory containing the BAM files
 bam_dir: "../test_data"
 
+# Run prefix for BAM files (e.g., m84151_260327_152742_s4)
+# If not specified, the prefix will be auto-detected from BAM filenames
+# run_prefix: "m84151_260327_152742_s4"
+
 # Output directory for results
 outdir: "../results"
 tmpdir: "../tmp"
