@@ -1,6 +1,6 @@
 import pandas as pd
 from pathlib import Path
-import sys
+import sys, re, os
 
 # Configuration
 configfile: "../config/config.yaml"
@@ -11,18 +11,44 @@ samples_df = pd.read_csv(config["samples_csv"])
 # Sanitize sample names: replace hyphens with underscores for downstream compatibility
 samples_df["BioSample_Clean"] = samples_df["BioSample"].str.replace("-", "_", regex=False)
 
-# Extract the first barcode from the range (e.g., "bc2170--bc2170" -> "bc2170")
-samples_df["BarcodeSimple"] = samples_df["Barcode"].str.split("--").str[0]
-
 # Use sanitized sample names for workflow
 SAMPLES = samples_df["BioSample_Clean"].tolist()
 
-# Create mappings: from original sample name to barcode
+# Create mappings: from original sample name to barcode (using full barcode format)
 # This allows rules to use the original sample name to find BAM files
-SAMPLE_TO_BARCODE = dict(zip(samples_df["BioSample_Clean"], samples_df["BarcodeSimple"]))
+SAMPLE_TO_BARCODE = dict(zip(samples_df["BioSample_Clean"], samples_df["Barcode"]))
+
+# Auto-detect run prefix from BAM filenames or use config parameter
+def get_run_prefix():
+    """Auto-detect run prefix from BAM directory, with config override option."""
+    # Check if run_prefix is explicitly set in config
+    if "run_prefix" in config and config["run_prefix"]:
+        return config["run_prefix"]
+    
+    # Try to auto-detect from BAM directory
+    bam_dir = config["bam_dir"]
+    if os.path.exists(bam_dir):
+        bam_files = [f for f in os.listdir(bam_dir) if f.endswith('.bam')]
+        if bam_files:
+            # Extract the run prefix from the first BAM file
+            # Pattern: {run_prefix}.hifi_reads.{barcode}.bam
+            match = re.match(r'^([\w]+)\.hifi_reads\..+\.bam$', bam_files[0])
+            if match:
+                prefix = match.group(1)
+                print(f"Auto-detected run prefix: {prefix}", file=sys.stderr)
+                return prefix
+    
+    # Fallback error
+    raise ValueError(
+        f"Could not auto-detect run prefix from {bam_dir}. "
+        "Please set 'run_prefix' in config.yaml or ensure BAM files exist."
+    )
+
+RUN_PREFIX = get_run_prefix()
 
 print(f"Found {len(SAMPLES)} samples in {config['samples_csv']}", file=sys.stderr)
 print(f"Samples: {SAMPLES}", file=sys.stderr)
+print(f"Using run prefix: {RUN_PREFIX}", file=sys.stderr)
 
 # Define all target outputs
 rule all:

@@ -6,7 +6,7 @@ rule prepare_fastq:
     Converts unaligned BAM files to FASTQ and compresses them for storage.
     """
     input:
-        bam = lambda wildcards: f"{config['bam_dir']}/m84151_251129_025910_s3.hifi_reads.{SAMPLE_TO_BARCODE[wildcards.sample]}.bam",
+        bam = lambda wildcards: f"{config['bam_dir']}/{RUN_PREFIX}.hifi_reads.{SAMPLE_TO_BARCODE[wildcards.sample]}.bam",
     output:
         fastq_gz = "{outdir}/fastq/{sample}/{sample}.fastq.gz",
     threads:
